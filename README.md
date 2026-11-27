@@ -26,21 +26,6 @@ Las comparaciones se hacen entre los niveles de la variable `Batch` del objeto S
 
 ---
 
-## Flujo de trabajo
-
-```
-Datos 10x ──► functions_preprocessing.R ──► Objeto Seurat integrado y con clústeres
-                                                 │
-        ┌────────────────────────────────────────┼─────────────────────────────────────┐
-        ▼                                        ▼                                     ▼
- 1_cluster_analysis.R              2_perf_dge (pares)                    5_perf_dge (1 vs resto)
- (rutas por clúster)                     │                                7_perf_dge (contraste)
-                                         ▼                                     │
-                                  3_perf_pathway                         6 / 8_perf_pathway
-                                         │                                     │
-                                         └──────────► 4_perf_update_levels ◄───┘
-```
-
 ### 0. Preprocesado (`functions_preprocessing.R`)
 
 Funciones para preparar el objeto Seurat antes de los scripts numerados:
